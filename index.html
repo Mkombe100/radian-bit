@@ -1,69 +1,797 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Radianbit</title>
-    
-    <meta name="title" content="RadianBit | Autonomous AI Tool for Research, Development, Automation, and Problem Solving">
-    <meta name="description" content="RadianBit is an autonomous AI agent that plans, reasons, and executes complex tasks. Build websites and applications, generate and debug code, automate workflows, analyze documents and data, conduct research, create reports, process files, and solve real-world problems with intelligent AI.">
-    <meta name="keywords" content="RadianBit,RadianBit AI,AI agent,autonomous AI,agentic AI,intelligent automation,workflow automation,task automation,software development,website builder,application builder,AI coding,code generation,code debugging,research automation,document analysis,data analysis,file processing,report generation,business automation,AI productivity,problem solving,artificial intelligence,digital worker,next generation AI">
-    <meta name="author" content="RadianBit">
-    <meta name="google-site-verification" content="PI_VmrIhnqcXD5yYiZ-SXWV5i_8f4xMVPQVcR7MDDJc" />
-    
-    <link rel="icon" href="/acv.png" type="image/x-icon">
-    
-    <script type="application/ld+json">
-    {
-    "@context":"https://schema.org",
-    "@type":"WebSite",
-    "name":"RadianBit",
-    "url":"https://radianbit.com/",
-    "potentialAction":{
-        "@type":"SearchAction",
-        "target":"https://radianbit.com/search?q={search_term_string}",
-        "query-input":"required name=search_term_string"
-    }
-    }
-    </script>
-    
-    <script type="application/ld+json">
-    {
-    "@context":"https://schema.org",
-    "@type":"BreadcrumbList",
-    "itemListElement":[
-    {
-        "@type":"ListItem",
-        "position":1,
-        "name":"Home",
-        "item":"https://radianbit.com"
-    },
-    {
-        "@type":"ListItem",
-        "position":2,
-        "name":"Tools",
-        "item":"https://radianbit.com/tools"
-    }
-    ]
-    }
-    </script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Radianbit — Build the Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+  rel="stylesheet"
+/>
+<style>
+:root {
+  --radian-green: #7fc800;
+  --radian-green-hover: #96e000;
+  --black: #050505;
+  --white: #ffffff;
+  --text-muted: #b8b8b8;
+  --nav-text: #333333;
+  --border: #242424;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  min-height: 100vh;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--white);
+  background: var(--black);
+}
+body.menu-open {
+  overflow: hidden;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
+/* Header */
+.navbar {
+  position: relative;
+  z-index: 100;
+  min-height: 68px;
+  padding: 0 38px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  background: var(--white);
+  color: var(--nav-text);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #111;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1.7px;
+  white-space: nowrap;
+}
+.brand-mark {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--radian-green);
+  box-shadow: inset 0 0 0 7px #111;
+}
+.brand-mark::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 4px solid var(--white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #111;
+}
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  color: #575757;
+  font-size: 17px;
+  font-weight: 500;
+}
+.desktop-nav a,
+.header-actions a {
+  transition: color 0.2s ease;
+}
+.desktop-nav a:hover,
+.header-actions a:hover {
+  color: var(--radian-green);
+}
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  color: #171717;
+  font-size: 16px;
+  font-weight: 500;
+}
+.search-button {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.search-button::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #555;
+  border-radius: 50%;
+}
+.search-button::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 2px;
+  left: 18px;
+  top: 20px;
+  background: #555;
+  transform: rotate(48deg);
+  transform-origin: left center;
+}
+.language {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #555;
+}
+.language-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #666;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+}
 
+/* Hamburger button */
+.hamburger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  padding: 8px;
+}
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  margin: 5px auto;
+  background: #111;
+  border-radius: 10px;
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease,
+    width 0.25s ease;
+}
+.hamburger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile menu */
+.mobile-menu {
+  position: absolute;
+  z-index: 90;
+  top: 68px;
+  left: 0;
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: #191919;
+  border-top: 1px solid #e9e9e9;
+  box-shadow: 0 15px 24px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    max-height 0.35s ease,
+    opacity 0.25s ease,
+    visibility 0.35s ease;
+}
+.mobile-menu.active {
+  max-height: 430px;
+  opacity: 1;
+  visibility: visible;
+}
+.mobile-menu nav {
+  padding: 12px 24px 22px;
+}
+.mobile-menu a {
+  display: block;
+  padding: 16px 0;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 1px solid #eeeeee;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+.mobile-menu a:hover {
+  color: var(--radian-green);
+  padding-left: 8px;
+}
+.mobile-menu .mobile-cta {
+  display: inline-flex;
+  justify-content: center;
+  margin-top: 20px;
+  padding: 14px 22px;
+  color: #111;
+  background: var(--radian-green);
+  border: 0;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 90px 7vw;
+  background:
+    radial-gradient(circle at 82% 45%, rgba(127, 200, 0, 0.18), transparent 17%),
+    radial-gradient(circle at 85% 55%, rgba(127, 200, 0, 0.08), transparent 34%),
+    #050505;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -150px;
+  top: 50%;
+  border: 1px solid rgba(127, 200, 0, 0.28);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 0 55px rgba(127, 200, 0, 0.025),
+    0 0 0 120px rgba(127, 200, 0, 0.018);
+}
+.hero-container {
+  position: relative;
+  z-index: 1;
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+  align-items: center;
+  gap: 70px;
+}
+.eyebrow {
+  margin-bottom: 24px;
+  color: var(--radian-green);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+h1 {
+  max-width: 760px;
+  margin-bottom: 28px;
+  font-size: clamp(46px, 5.5vw, 76px);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -3.2px;
+}
+.hero-description {
+  max-width: 690px;
+  margin-bottom: 35px;
+  color: var(--text-muted);
+  font-size: clamp(18px, 1.55vw, 24px);
+  line-height: 1.65;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 0 25px;
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.button:hover {
+  transform: translateY(-3px);
+}
+.button-primary {
+  color: #111;
+  background: var(--radian-green);
+}
+.button-primary:hover {
+  background: var(--radian-green-hover);
+}
+.button-secondary {
+  color: var(--white);
+  border: 1px solid #747474;
+}
+.button-secondary:hover {
+  background: #1a1a1a;
+}
+
+/* Radianbit visual */
+.hero-visual {
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+}
+
+/* Desktop orbit stays square */
+.orbit {
+  position: relative;
+  width: min(31vw, 390px);
+  aspect-ratio: 1;
+  min-width: 300px;
+  border: 2px solid rgba(127, 200, 0, 0.65);
+  border-radius: 50%;
+  transform: rotate(-22deg);
+  box-shadow:
+    inset 0 0 80px rgba(127, 200, 0, 0.08),
+    0 0 60px rgba(127, 200, 0, 0.12);
+  animation: orbitPulse 4s ease-in-out infinite,
+             orbitRotate 18s linear infinite;
+}
+
+/* NVIDIA-style animations */
+@keyframes orbitPulse {
+  0%, 100% {
+    box-shadow:
+      inset 0 0 80px rgba(127, 200, 0, 0.08),
+      0 0 60px rgba(127, 200, 0, 0.12);
+    border-color: rgba(127, 200, 0, 0.65);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 110px rgba(127, 200, 0, 0.18),
+      0 0 90px rgba(127, 200, 0, 0.25);
+    border-color: rgba(127, 200, 0, 0.95);
+  }
+}
+
+@keyframes orbitRotate {
+  0% {
+    transform: rotate(-22deg);
+  }
+  100% {
+    transform: rotate(338deg); /* -22 + 360 */
+  }
+}
+
+.orbit::before,
+.orbit::after {
+  content: "";
+  position: absolute;
+  inset: 55px -52px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  animation: ringGlow 3.5s ease-in-out infinite;
+}
+.orbit::after {
+  inset: 106px -88px;
+  border-color: rgba(127, 200, 0, 0.35);
+  animation-duration: 5s;
+}
+
+@keyframes ringGlow {
+  0%, 100% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 6px rgba(127, 200, 0, 0.35));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 14px rgba(127, 200, 0, 0.7));
+  }
+}
+
+.core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 122px;
+  height: 122px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #111;
+  background: var(--radian-green);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  transform: translate(-50%, -50%) rotate(22deg);
+  box-shadow:
+    0 0 0 14px rgba(127, 200, 0, 0.11),
+    0 0 45px rgba(127, 200, 0, 0.7);
+  animation: corePulse 2.8s ease-in-out infinite;
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 14px rgba(127, 200, 0, 0.11),
+      0 0 45px rgba(127, 200, 0, 0.7);
+    transform: translate(-50%, -50%) rotate(22deg) scale(1);
+  }
+  50% {
+    box-shadow:
+      0 0 0 18px rgba(127, 200, 0, 0.18),
+      0 0 70px rgba(127, 200, 0, 0.95);
+    transform: translate(-50%, -50%) rotate(22deg) scale(1.04);
+  }
+}
+
+.bit {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.8);
+  animation: bitOrbit 6s linear infinite;
+}
+.bit-one {
+  top: 4%;
+  left: 47%;
+  animation-delay: 0s;
+}
+.bit-two {
+  top: 43%;
+  right: -8px;
+  background: var(--radian-green);
+  box-shadow: 0 0 18px rgba(127, 200, 0, 0.9);
+  animation-delay: -2s;
+}
+.bit-three {
+  bottom: 8%;
+  left: 4%;
+  background: var(--radian-green);
+  box-shadow: 0 0 18px rgba(127, 200, 0, 0.9);
+  animation-delay: -4s;
+}
+
+/* Simple orbital motion for bits around the center */
+@keyframes bitOrbit {
+  0% {
+    transform: rotate(0deg) translateX(120px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(120px) rotate(-360deg);
+  }
+}
+
+/* Adjust bit orbits to look nicer inside the ring */
+.bit-one {
+  transform-origin: 50% 50%;
+  animation: bitOrbit1 7s linear infinite;
+}
+.bit-two {
+  transform-origin: 50% 50%;
+  animation: bitOrbit2 9s linear infinite reverse;
+}
+.bit-three {
+  transform-origin: 50% 50%;
+  animation: bitOrbit3 11s linear infinite;
+}
+
+@keyframes bitOrbit1 {
+  0% {
+    transform: rotate(0deg) translateX(90px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(90px) rotate(-360deg);
+  }
+}
+@keyframes bitOrbit2 {
+  0% {
+    transform: rotate(0deg) translateX(130px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg) translateX(130px) rotate(360deg);
+  }
+}
+@keyframes bitOrbit3 {
+  0% {
+    transform: rotate(0deg) translateX(160px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(160px) rotate(-360deg);
+  }
+}
+
+.visual-label {
+  position: absolute;
+  bottom: -46px;
+  left: 50%;
+  color: #d7d7d7;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  transform: translateX(-50%) rotate(22deg);
+  animation: labelGlow 3.2s ease-in-out infinite;
+}
+
+@keyframes labelGlow {
+  0%, 100% {
+    text-shadow: 0 0 6px rgba(127, 200, 0, 0.35);
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(127, 200, 0, 0.8);
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 24px;
+  }
+  .desktop-nav,
+  .header-actions > a,
+  .language {
+    display: none;
+  }
+  .header-actions {
+    gap: 12px;
+  }
+  .hamburger {
+    display: block;
+  }
+  .hero {
+    padding: 82px 6vw;
+  }
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 66px;
+  }
+
+  /* Mobile: 3:4 aspect ratio for visual area */
+  .hero-visual {
+    min-height: 0;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    aspect-ratio: 3 / 4;
+    display: grid;
+    place-items: center;
+  }
+
+  /* Keep orbit proportional inside 3:4 box */
+  .orbit {
+    width: min(70vw, 340px);
+    aspect-ratio: 1;
+    min-width: 220px;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    min-height: 62px;
+    padding: 0 18px;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 24px;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    box-shadow: inset 0 0 0 6px #111;
+  }
+  .brand-mark::before {
+    width: 11px;
+    height: 11px;
+    border-width: 3px;
+    box-shadow: 0 0 0 2px #111;
+  }
+  .mobile-menu {
+    top: 62px;
+  }
+  .hero {
+    min-height: calc(100vh - 62px);
+    padding: 65px 22px 70px;
+  }
+  .eyebrow {
+    margin-bottom: 19px;
+    font-size: 13px;
+  }
+  h1 {
+    margin-bottom: 23px;
+    font-size: clamp(42px, 12vw, 57px);
+    letter-spacing: -2.3px;
+  }
+  .hero-description {
+    margin-bottom: 29px;
+    font-size: 17px;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .button {
+    width: 100%;
+    min-height: 55px;
+  }
+
+  /* Keep 3:4 on small phones too */
+  .hero-visual {
+    min-height: 0;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 3 / 4;
+  }
+
+  .orbit {
+    min-width: 200px;
+    width: 72vw;
+  }
+  .core {
+    width: 96px;
+    height: 96px;
+    font-size: 20px;
+  }
+  .orbit::before {
+    inset: 42px -34px;
+  }
+  .orbit::after {
+    inset: 82px -57px;
+  }
+  .visual-label {
+    bottom: -39px;
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+}
+</style>
 </head>
 <body>
-    <nav>
-    <a href="/">Home</a>
-    <a href="/tools">Tools</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/docs">Documentation</a>
-    <a href="/blog">Blog</a>
-    <a href="/login">Login</a>
+<header class="navbar">
+  <a class="brand" href="#home" aria-label="Radianbit Home">
+    <span class="brand-mark"></span>
+    <span>radianbit</span>
+  </a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a href="#platform">Platform</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#developers">Developers</a>
+  </nav>
+  <div class="header-actions">
+    <a href="#company">Company</a>
+    <a href="#resources">Resources</a>
+    <button class="search-button" aria-label="Search"></button>
+    <div class="language">
+      <span class="language-icon">◎</span>
+      <span>EN</span>
+    </div>
+    <button
+      class="hamburger"
+      id="hamburgerButton"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <nav aria-label="Mobile navigation">
+      <a href="#platform">Platform</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#developers">Developers</a>
+      <a href="#company">Company</a>
+      <a href="#resources">Resources</a>
+      <a href="#contact" class="mobile-cta">Get Started</a>
     </nav>
-    <mai>
-        <h1>Welcome to RadianBit</h1>
-    </main>
-    <footer>
-    <p>&copy; 2026 RadianBit. All rights reserved.</p>
-    </footer>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-copy">
+        <p class="eyebrow">Intelligent digital infrastructure</p>
+        <h1>
+          Build faster.<br />
+          Think bigger.<br />
+          Go further.
+        </h1>
+        <p class="hero-description">
+          Radianbit gives ambitious teams the platform, tools, and
+          intelligence to build reliable digital products for the next
+          generation of connected experiences.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="button button-primary">Start Building</a>
+          <a href="#platform" class="button button-secondary">Explore Platform</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Radianbit technology illustration">
+        <div class="orbit">
+          <span class="bit bit-one"></span>
+          <span class="bit bit-two"></span>
+          <span class="bit bit-three"></span>
+          <div class="core">rb</div>
+          <span class="visual-label">Radianbit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const hamburgerButton = document.getElementById("hamburgerButton");
+const mobileMenu = document.getElementById("mobileMenu");
+const mobileLinks = mobileMenu.querySelectorAll("a");
+
+function closeMenu() {
+  hamburgerButton.classList.remove("active");
+  mobileMenu.classList.remove("active");
+  hamburgerButton.setAttribute("aria-expanded", "false");
+  hamburgerButton.setAttribute("aria-label", "Open navigation menu");
+  document.body.classList.remove("menu-open");
+}
+function openMenu() {
+  hamburgerButton.classList.add("active");
+  mobileMenu.classList.add("active");
+  hamburgerButton.setAttribute("aria-expanded", "true");
+  hamburgerButton.setAttribute("aria-label", "Close navigation menu");
+  document.body.classList.add("menu-open");
+}
+hamburgerButton.addEventListener("click", () => {
+  const isOpen = mobileMenu.classList.contains("active");
+  if (isOpen) {
+    closeMenu();
+  } else {
+    openMenu();
+  }
+});
+mobileLinks.forEach((link) => {
+  link.addEventListener("click", closeMenu);
+});
+document.addEventListener("click", (event) => {
+  const clickedInsideMenu = mobileMenu.contains(event.target);
+  const clickedHamburger = hamburgerButton.contains(event.target);
+  if (
+    mobileMenu.classList.contains("active") &&
+    !clickedInsideMenu &&
+    !clickedHamburger
+  ) {
+    closeMenu();
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeMenu();
+  }
+});
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 900) {
+    closeMenu();
+  }
+});
+</script>
 </body>
 </html>
